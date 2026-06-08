@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Case Incident Tracking</h2>
+<p>Below is a list of submitted local reports being evaluated by administration verification nodes.</p>
+
+{% if not incidents %}
+    <p>No incidents reported yet.</p>
+{% else %}
+    {% for incident in incidents %}
+        <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; background: #fafafa;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Case Reference Code: #00{{ incident[0] }}</h3>
+                <span style="background: #e6f2ff; color: #0066cc; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.9rem;">
+                    ⏳ {{ incident[5] }}
+                </span>
+            </div>
+            <p><strong>Theft Type:</strong> {{ incident[3] }}</p>
+            <p><strong>Victim:</strong> {{ incident[1] }} (ID Check: *******)</p>
+            <p style="background: white; padding: 10px; border-left: 3px solid #003366; font-style: italic;">
+                "{{ incident[4] }}"
+            </p>
+        </div>
+    {% endfor %}
+{% endif %}
+{% endblock %}
+

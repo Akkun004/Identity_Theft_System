@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>File an Incident Report</h2>
+<form method="POST">
+    <label>Victim's Full Name:</label>
+    <input type="text" name="victim_name" placeholder="Enter full official name" required>
+
+    <label>National ID Number / Passport Number:</label>
+    <input type="text" name="id_number" placeholder="Enter your ID document number" required>
+
+    <label>Type of Identity Theft:</label>
+    <select name="theft_type" required>
+        <option value="">-- Select Type --</option>
+        <option value="SIM Swap Fraud">SIM Swap Fraud</option>
+        <option value="Social Media Impersonation">Social Media Impersonation</option>
+        Financial Identity Theft</option>
+        <option value="Document Theft">Document / ID Card Theft</option>
+    </select>
+
+    <label>Detailed Description of Incident:</label>
+    <textarea name="description" rows="5" placeholder="Provide details like dates, platform names, and unauthorized actions..." required></textarea>
+
+    <button type="submit" class="btn">Submit Secure Report</button>
+</form>
+{% endblock %}
+

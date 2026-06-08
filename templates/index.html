@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Secure Identity Theft Reporting Platform</h2>
+<p>If you suspect your identity data, financial credentials, or online presence has been stolen or compromised in Kenya, submit an incident immediately. We assist in accelerating coordination with local authorities.</p>
+<hr>
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('report') }}" class="btn btn-danger">🚨 Report an Incident Now</a>
+    <a href="{{ url_for('dashboard') }}" class="btn" style="background:#555;">📋 Track Existing Case</a>
+</div>
+{% endblock %}
+
